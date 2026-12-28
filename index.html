@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eaf2ff">
+<meta name="zhiyu-build" content="2026-12-28-home-refresh-03">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -23,6 +24,52 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:i
 
 /* Mobile touch reliability */
 button,[role="button"]{ -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+
+/* Home page visual refresh: soft pastel glass, matching the user's reference image. */
+.home-redesign{padding:2px 0 10px}
+.home-welcome{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:220px;padding:30px 34px;border-radius:28px;background:linear-gradient(115deg,rgba(255,255,255,.82),rgba(226,239,255,.72) 48%,rgba(250,229,241,.78));border:1px solid rgba(255,255,255,.92);box-shadow:0 16px 42px rgba(124,145,184,.12)}
+.home-welcome-copy{min-width:0}.home-eyebrow{display:inline-block;padding:7px 13px;border-radius:30px;background:rgba(255,255,255,.58);color:#8b9ab4;font-size:11px;letter-spacing:1.8px;margin-bottom:14px}.home-welcome h2{font-family:"KaiTi","STKaiti","Noto Serif CJK SC",serif;font-size:clamp(23px,3vw,32px);font-weight:500;letter-spacing:1px;color:#52617d;margin:0 0 12px}.home-welcome p{font-family:"KaiTi","STKaiti",serif;color:#929db2;font-size:15px;margin:0}.home-actions{margin-top:22px}.home-actions .action{padding:13px 22px;border-radius:15px}.home-actions .softbtn{padding:13px 18px;border-radius:15px;background:rgba(255,255,255,.72)}
+.home-orb{width:126px;height:126px;flex:0 0 126px;border-radius:50%;display:grid;place-items:center;font-size:42px;color:#52617d;background:radial-gradient(circle at 34% 27%,#fff 0%,#e7f1ff 36%,#edcfe4 78%);box-shadow:inset -9px -12px 25px rgba(135,157,196,.13),0 12px 32px rgba(154,174,211,.18)}
+.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 24px}.home-stat{padding:22px 24px;border-radius:23px;background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(123,145,184,.09)}.home-stat small{font-family:"KaiTi","STKaiti",serif;font-size:15px;color:#8c99af}.home-stat strong{font-family:"KaiTi","STKaiti",serif;font-size:30px;font-weight:500;color:#53617b;margin:10px 0 7px}.home-stat span{font-family:"KaiTi","STKaiti",serif;font-size:12px;color:#a2adbf}.home-sectionhead{margin:25px 4px 13px}.home-sectionhead h3,.home-lower .sectionhead h3{font-family:"KaiTi","STKaiti",serif;font-size:19px;font-weight:500;color:#68758d}.home-sectionhead .muted{font-family:"KaiTi","STKaiti",serif;font-size:12px}.home-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.home-subject-grid .subject{min-height:112px;padding:19px 17px;border-radius:21px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 25px rgba(130,149,184,.08)}.home-subject-grid .subicon{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#e6efff,#f8e6f0)}.home-subject-grid .subject b{font-family:"KaiTi","STKaiti",serif;font-size:16px;font-weight:500;color:#64728b}.home-subject-grid .subject small{font-family:"KaiTi","STKaiti",serif;color:#a1acc0}.home-lower{margin-top:24px}.home-lower .glass{border-radius:22px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92)}.home-tip{min-height:175px}.home-tip-icon{font-size:26px}.home-tip h3{font-family:"KaiTi","STKaiti",serif;font-weight:500;color:#65738c}.home-tip p{line-height:1.9}
+@media(max-width:850px){.home-welcome{min-height:0;padding:25px 22px;border-radius:25px}.home-orb{width:86px;height:86px;flex-basis:86px;font-size:30px}.home-welcome h2{font-size:23px}.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 22px}.home-stat{padding:19px 17px;border-radius:21px;min-height:132px}.home-stat strong{font-size:28px}.home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-subject-grid .subject{min-height:105px;padding:14px}.home-lower{grid-template-columns:1fr}.home-sectionhead{margin-top:22px}}
+@media(max-width:390px){.home-welcome{padding:21px 17px}.home-orb{width:68px;height:68px;flex-basis:68px;font-size:25px}.home-welcome h2{font-size:20px}.home-actions{gap:7px}.home-actions .action,.home-actions .softbtn{font-size:12px;padding:11px 12px}.home-stat{padding:16px 13px}.home-stat small{font-size:13px}.home-subject-grid .subject{gap:8px}.home-subject-grid .subicon{width:40px;height:40px}}
+
+/* Final homepage layout pass: stronger visual hierarchy and consistent glass cards. */
+.top{padding:12px 16px;border:1px solid rgba(255,255,255,.82);border-radius:22px;background:rgba(255,255,255,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(112,139,183,.08);margin-bottom:22px}
+.logo{width:50px;height:50px;border-radius:17px;background:linear-gradient(145deg,#9fc4f3 5%,#d9c2e8 55%,#f0cddd);box-shadow:0 8px 22px rgba(145,166,205,.22)}
+.home-redesign{max-width:100%;padding:0 0 12px}
+.home-welcome{position:relative;isolation:isolate;min-height:238px;padding:34px 38px;border-radius:30px;background:linear-gradient(115deg,rgba(255,255,255,.88) 0%,rgba(226,239,255,.78) 52%,rgba(250,229,241,.84) 100%);box-shadow:0 18px 48px rgba(124,145,184,.14)}
+.home-welcome:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:54px;top:-105px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.72),rgba(221,233,252,.12) 68%,transparent 72%)}
+.home-eyebrow{letter-spacing:2.2px;padding:8px 14px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85)}
+.home-welcome h2{font-size:clamp(25px,3.2vw,34px);line-height:1.45}
+.home-orb{width:142px;height:142px;flex-basis:142px;font-size:46px;border:1px solid rgba(255,255,255,.8);background:radial-gradient(circle at 32% 24%,#fff 0%,#e7f1ff 38%,#e9c9df 78%,#d8dff5 100%);box-shadow:inset -10px -13px 28px rgba(135,157,196,.13),0 15px 38px rgba(154,174,211,.2)}
+.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 26px}
+.home-stat{min-height:138px;display:flex;flex-direction:column;justify-content:center;padding:22px 25px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.58));transition:transform .2s ease,box-shadow .2s ease}
+.home-stat:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(123,145,184,.13)}
+.home-stat strong{font-size:32px;line-height:1.15}
+.home-sectionhead{margin:28px 5px 15px}
+.home-sectionhead h3{font-size:20px}
+.home-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.home-subject-grid .subject{min-height:116px;padding:18px;border-radius:22px;transition:transform .2s ease,box-shadow .2s ease}
+.home-subject-grid .subject:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(123,145,184,.13)}
+.home-lower{gap:16px;margin-top:27px}
+.home-lower>div>.glass{height:100%;padding:20px 22px}
+.home-lower .sectionhead{margin:2px 2px 13px}
+.home-tip{min-height:175px}
+@media(max-width:850px){
+ .top{padding:10px 12px;margin-bottom:17px;border-radius:19px}
+ .home-welcome{min-height:0;padding:27px 23px;border-radius:26px}
+ .home-welcome h2{font-size:23px;line-height:1.5}
+ .home-orb{width:94px;height:94px;flex-basis:94px;font-size:32px}
+ .home-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0 22px}
+ .home-stat{min-height:126px;padding:17px 15px;border-radius:20px}
+ .home-stat strong{font-size:28px}
+ .home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .home-subject-grid .subject{min-height:102px;padding:13px;border-radius:19px}
+ .home-lower{gap:12px;margin-top:22px}
+}
+@media(max-width:390px){.home-welcome{padding:22px 17px}.home-orb{width:70px;height:70px;flex-basis:70px;font-size:25px}.home-stat{min-height:116px;padding:15px 12px}.home-stat small{font-size:13px}.home-stat strong{font-size:25px}.home-subject-grid .subject{min-height:94px;padding:11px}}
 
 </style>
 </head>
@@ -47,19 +94,22 @@ button,[role="button"]{ -webkit-tap-highlight-color: transparent; touch-action: 
  <button class="navbtn" data-page="profile"><span class="navicon">♡</span>个人中心</button>
 </aside>
 <main class="content">
-<section class="page active" id="home">
- <div class="glass welcome"><div><div class="tag">WELCOME BACK</div><h2>今天也要认真学习呀 ✨</h2><p id="welcomeText">一点点积累，也会成为很大的进步。</p><div class="row" style="margin-top:15px"><button class="action" onclick="go('courses')">开始学习</button><button class="softbtn" onclick="go('planner')">查看今日计划 →</button></div></div><div class="orb">✦</div></div>
- <div class="grid stats">
-  <div class="glass stat"><small>今日完成任务</small><strong id="statTasks">0</strong><span>继续保持好习惯</span></div>
-  <div class="glass stat"><small>累计学习笔记</small><strong id="statNotes">0</strong><span>把知识留下来</span></div>
-  <div class="glass stat"><small>错题收集</small><strong id="statWrong">0</strong><span>每次订正都是进步</span></div>
-  <div class="glass stat"><small>累计专注分钟</small><strong id="statMinutes">0</strong><span>专注当下</span></div>
+<section class="page active home-redesign" id="home">
+ <div class="home-welcome glass">
+  <div class="home-welcome-copy"><div class="home-eyebrow">WELCOME BACK</div><h2>今天也要认真学习呀 ✨</h2><p id="welcomeText">一点点积累，也会成为很大的进步。</p><div class="row home-actions"><button class="action" onclick="go('courses')">开始学习</button><button class="softbtn" onclick="go('planner')">查看今日计划 →</button></div></div>
+  <div class="home-orb" aria-hidden="true">✦</div>
  </div>
- <div class="sectionhead"><h3>快捷学习</h3><span class="muted">选择一个模块开始</span></div>
- <div class="grid subject-grid" id="quickSubjects"></div>
- <div class="grid two">
-  <div><div class="sectionhead"><h3>今日学习任务</h3><button class="softbtn" onclick="go('planner')">管理任务</button></div><div class="glass" id="homeTasks"></div></div>
-  <div><div class="sectionhead"><h3>学习小贴士</h3></div><div class="glass"><div style="font-size:25px">🌱</div><h3 style="margin:8px 0">先理解，再记忆</h3><p class="muted" style="line-height:1.8">学完一个知识点后，试着合上书，用自己的话讲一遍。能讲清楚，才是真的掌握。</p><button class="softbtn" onclick="go('tutor')">找 AI 助手聊一聊</button></div></div>
+ <div class="grid home-stats">
+  <div class="glass home-stat"><small>今日完成任务</small><strong id="statTasks">0</strong><span>继续保持好习惯</span></div>
+  <div class="glass home-stat"><small>累计学习笔记</small><strong id="statNotes">0</strong><span>把知识留下来</span></div>
+  <div class="glass home-stat"><small>错题收集</small><strong id="statWrong">0</strong><span>每次订正都是进步</span></div>
+  <div class="glass home-stat"><small>累计专注分钟</small><strong id="statMinutes">0</strong><span>专注当下</span></div>
+ </div>
+ <div class="sectionhead home-sectionhead"><h3>快捷学习</h3><span class="muted">选择一个模块开始</span></div>
+ <div class="grid subject-grid home-subject-grid" id="quickSubjects"></div>
+ <div class="grid two home-lower">
+  <div><div class="sectionhead"><h3>今日学习任务</h3><button class="softbtn" onclick="go('planner')">查看全部 →</button></div><div class="glass" id="homeTasks"></div></div>
+  <div><div class="sectionhead"><h3>学习小贴士</h3></div><div class="glass home-tip"><div class="home-tip-icon">🌱</div><h3>先理解，再记忆</h3><p class="muted">学完一个知识点后，试着合上书，用自己的话讲一遍。能讲清楚，才是真的掌握。</p><button class="softbtn" onclick="go('tutor')">找 AI 助手聊一聊</button></div></div>
  </div>
 </section>
 <section class="page" id="courses">
