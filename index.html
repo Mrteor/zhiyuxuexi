@@ -1,197 +1,192 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eaf2ff">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef4ff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-32.png">
 <title>知屿 · 全科学习</title>
+<meta name="claude:search" content="初中九科学习 App。可以看知识点、刷题、复习错题、翻记忆卡、列学习计划、用专注计时器并查看学习统计。手机风格界面，支持深色模式。">
 <style>
-
-:root{--ink:#35445f;--muted:#8290a8;--blue:#8fb7ed;--pink:#edc4d8;--line:rgba(255,255,255,.78);--glass:rgba(255,255,255,.62);--shadow:0 12px 36px rgba(92,119,163,.12)}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(135deg,#eaf3ff 0%,#f8eefa 48%,#eaf5ff 100%);min-height:100vh}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{max-width:1320px;margin:auto;padding:18px 22px 105px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#a8c9f5,#e9bfd9);display:grid;place-items:center;color:white;font-size:23px;box-shadow:var(--shadow)}h1{font-size:22px;margin:0;letter-spacing:1px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.topright{display:flex;align-items:center;gap:10px}.pill,.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);border-radius:18px}.pill{padding:10px 14px;font-size:13px}.glass{padding:18px}.select{border:1px solid #dce6f5;background:rgba(255,255,255,.7);border-radius:12px;padding:9px 12px;color:var(--ink);outline:none}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.sidebar{height:max-content;position:sticky;top:16px;padding:14px}.navbtn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;margin:3px 0;background:transparent;border-radius:13px;text-align:left;color:#71819b;font-size:14px}.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,rgba(171,202,244,.48),rgba(239,201,222,.45));color:#405779}.navicon{width:22px;text-align:center;font-size:17px}.navlabel{font-size:11px;color:#a0abc0;padding:15px 12px 5px;letter-spacing:1px}.content{min-width:0}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(110deg,rgba(255,255,255,.7),rgba(226,238,255,.65),rgba(250,229,240,.6));overflow:hidden}.welcome h2{font-size:25px;margin:0 0 7px}.welcome p{color:var(--muted);margin:0;font-size:14px}.orb{width:120px;height:120px;flex:0 0 120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#d9e9ff 30%,#efcfe2 75%);box-shadow:inset -8px -10px 24px rgba(141,164,205,.18),0 8px 30px rgba(152,178,218,.18);display:grid;place-items:center;font-size:38px}
-.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,1fr);margin:15px 0}.stat{padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin:7px 0 2px}.stat span{font-size:11px;color:#91a2bd}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,1fr)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.sectionhead h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:12px}.subject-grid{grid-template-columns:repeat(4,1fr)}.subject{padding:14px;display:flex;align-items:center;gap:11px;text-align:left;transition:.2s}.subject:hover,.tile:hover{transform:translateY(-2px)}.subicon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:linear-gradient(145deg,#e3efff,#f8e4ef)}.subject b{font-size:14px}.subject small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(151,171,205,.17)}.task:last-child{border:0}.task input{accent-color:#8caee0;width:17px;height:17px}.task.done span{text-decoration:line-through;color:#a8b2c2}.action{background:linear-gradient(110deg,#9dbdec,#d9b8d8);color:white;border-radius:12px;padding:10px 15px;font-weight:600;font-size:13px;box-shadow:0 6px 16px rgba(133,160,206,.18)}.softbtn{background:rgba(255,255,255,.7);border:1px solid #e4eaf4;border-radius:11px;padding:9px 12px;color:#657995;font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{width:100%;border:1px solid #e0e8f3;background:rgba(255,255,255,.76);border-radius:12px;padding:11px 12px;color:var(--ink);outline:none}.field:focus,.select:focus{border-color:#a9c4eb;box-shadow:0 0 0 3px rgba(169,196,235,.18)}textarea.field{min-height:100px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{padding:14px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.45);border-radius:15px;margin:9px 0}.item h4{margin:0 0 6px}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf3ff;color:#718bb4}.bar{height:8px;border-radius:20px;background:#e7edf7;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9fc3ef,#e6bfd8);border-radius:20px}.question{font-size:17px;line-height:1.7;margin:12px 0}.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid #e5ebf4}.option.chosen{border-color:#8fb5e7;background:#edf5ff}.option.correct{border-color:#8cc8ad;background:#eaf8f0}.option.wrong{border-color:#e4a4ae;background:#fff0f1}.answer{padding:12px;border-radius:12px;background:#f0f6ff;color:#617b9f;font-size:13px;line-height:1.7}.chat{height:360px;overflow:auto;padding:12px;background:rgba(246,249,255,.55);border-radius:15px}.bubble{max-width:88%;padding:11px 13px;border-radius:15px;margin:9px 0;font-size:13px;line-height:1.7;white-space:pre-wrap}.bot{background:white;border:1px solid #e8edf5}.user{background:#e8f1ff;margin-left:auto}.bottomnav{display:none}.empty{text-align:center;color:#98a5ba;padding:28px 10px;font-size:13px}.hide{display:none!important}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:11px 18px;background:#435674;color:white;border-radius:30px;font-size:13px;box-shadow:var(--shadow);z-index:20}.timer{font-size:36px;font-weight:650;text-align:center;margin:15px}.footer{text-align:center;color:#a0abc0;font-size:11px;padding:24px}
-@media(max-width:850px){.app{padding:14px 14px 100px}.layout{grid-template-columns:1fr}.sidebar{display:none}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));background:rgba(249,251,255,.88);backdrop-filter:blur(20px);border-top:1px solid white}.bottomnav button{background:none;color:#8392aa;font-size:10px;display:grid;gap:3px;justify-items:center}.bottomnav button.active{color:#557eb5}.bottomnav span{font-size:19px}.stats{grid-template-columns:repeat(2,1fr)}.subject-grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:repeat(2,1fr)}.welcome h2{font-size:21px}.orb{width:78px;height:78px;flex-basis:78px;font-size:28px}.topright .pill{display:none}}
-@media(min-width:851px) and (max-width:1100px){.subject-grid{grid-template-columns:repeat(3,1fr)}}
-
-/* Mobile touch reliability */
-button,[role="button"]{ -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-
+:root{--bg:#f2f6ff;--card:rgba(255,255,255,.88);--ink:#20263a;--sub:#71809b;--line:#e1e9f7;--brand:#6686ee;--ok:#12996b;--bad:#d9434e}
+@media(prefers-color-scheme:dark){:root{--bg:#10111a;--card:#1a1c29;--ink:#eceefa;--sub:#9a9fba;--line:#2a2d40;--brand:#7c87ff;--ok:#3ccf98;--bad:#ff7a83}}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f5f8ff 0%,#eef5ff 48%,#f9f1ff 100%);background-attachment:fixed;color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:640px;margin:auto;padding:16px 16px 92px}h1{font-size:22px;margin:4px 0 12px}h2{font-size:16px;margin:20px 0 8px}
+.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 28px rgba(104,132,190,.08);border-radius:18px;padding:14px;margin-bottom:10px}.sub{color:var(--sub);font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;cursor:pointer}
+button.p{background:var(--brand);border-color:var(--brand);color:#fff}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sj{text-align:center;padding:12px 4px}.sj b{display:block;font-size:24px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--brand)}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px}.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:600}.opt.no{border-color:var(--bad);color:var(--bad)}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;cursor:pointer;width:100%;white-space:pre-line}
+.big{font-size:54px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;background:none;font-size:12px;color:var(--sub);padding:8px 0}nav button.on{color:var(--brand);font-weight:700}
+.done{text-decoration:line-through;color:var(--sub)}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top">
- <div class="brand"><div class="logo">知</div><div><h1>知屿 · 全科学习</h1><div class="sub">让每一次努力，都有迹可循</div></div></div>
- <div class="topright"><span class="pill" id="todayLabel">📅 今天</span><select class="select" id="globalStage" aria-label="学段"><option>小学</option><option selected>初中</option><option>高中</option></select><select class="select" id="globalGrade" aria-label="年级"></select></div>
-</header>
-<div class="layout">
-<aside class="sidebar glass">
- <div class="navlabel">学习空间</div>
- <button class="navbtn active" data-page="home"><span class="navicon">⌂</span>学习首页</button>
- <button class="navbtn" data-page="courses"><span class="navicon">▤</span>全科课程</button>
- <button class="navbtn" data-page="tutor"><span class="navicon">✧</span>AI 学习助手</button>
- <button class="navbtn" data-page="practice"><span class="navicon">✎</span>智能练习</button>
- <button class="navbtn" data-page="wrong"><span class="navicon">▧</span>我的错题本</button>
- <div class="navlabel">学习管理</div>
- <button class="navbtn" data-page="planner"><span class="navicon">▦</span>学习计划</button>
- <button class="navbtn" data-page="notes"><span class="navicon">▤</span>笔记资料</button>
- <button class="navbtn" data-page="tools"><span class="navicon">◷</span>学习工具</button>
- <button class="navbtn" data-page="profile"><span class="navicon">♡</span>个人中心</button>
-</aside>
-<main class="content">
-<section class="page active" id="home">
- <div class="glass welcome"><div><div class="tag">WELCOME BACK</div><h2>今天也要认真学习呀 ✨</h2><p id="welcomeText">一点点积累，也会成为很大的进步。</p><div class="row" style="margin-top:15px"><button class="action" onclick="go('courses')">开始学习</button><button class="softbtn" onclick="go('planner')">查看今日计划 →</button></div></div><div class="orb">✦</div></div>
- <div class="grid stats">
-  <div class="glass stat"><small>今日完成任务</small><strong id="statTasks">0</strong><span>继续保持好习惯</span></div>
-  <div class="glass stat"><small>累计学习笔记</small><strong id="statNotes">0</strong><span>把知识留下来</span></div>
-  <div class="glass stat"><small>错题收集</small><strong id="statWrong">0</strong><span>每次订正都是进步</span></div>
-  <div class="glass stat"><small>累计专注分钟</small><strong id="statMinutes">0</strong><span>专注当下</span></div>
- </div>
- <div class="sectionhead"><h3>快捷学习</h3><span class="muted">选择一个模块开始</span></div>
- <div class="grid subject-grid" id="quickSubjects"></div>
- <div class="grid two">
-  <div><div class="sectionhead"><h3>今日学习任务</h3><button class="softbtn" onclick="go('planner')">管理任务</button></div><div class="glass" id="homeTasks"></div></div>
-  <div><div class="sectionhead"><h3>学习小贴士</h3></div><div class="glass"><div style="font-size:25px">🌱</div><h3 style="margin:8px 0">先理解，再记忆</h3><p class="muted" style="line-height:1.8">学完一个知识点后，试着合上书，用自己的话讲一遍。能讲清楚，才是真的掌握。</p><button class="softbtn" onclick="go('tutor')">找 AI 助手聊一聊</button></div></div>
- </div>
-</section>
-<section class="page" id="courses">
- <div class="sectionhead"><div><h2 style="margin:0">全科课程</h2><p class="muted">按学段、年级和学科探索知识</p></div><select class="select" id="courseStage"><option>小学</option><option>初中</option><option>高中</option></select></div>
- <div class="glass"><div class="row"><select class="select" id="courseGrade"></select><select class="select" id="courseSubject"></select><input class="field" id="courseSearch" placeholder="搜索知识点或课程..." style="max-width:260px"></div><div id="courseList" style="margin-top:12px"></div></div>
-</section>
-<section class="page" id="tutor">
- <div class="sectionhead"><div><h2 style="margin:0">AI 学习助手</h2><p class="muted">整理思路、解释知识、陪你一步步解决问题</p></div><span class="tag">学习辅导模式</span></div>
- <div class="glass">
-  <div class="row" style="margin-bottom:12px"><select class="select" id="tutorSubject"></select><select class="select" id="tutorMode"><option>讲解知识点</option><option>分析题目</option><option>制定复习计划</option><option>英语练习</option><option>作文建议</option></select><button class="softbtn" onclick="clearChat()">清空对话</button></div>
-  <div class="chat" id="chat"><div class="bubble bot">你好！我是你的学习助手。你可以输入题目、知识点或学习困惑。我会先帮你梳理思路，再给出分步骤的学习建议。</div></div>
-  <div class="row" style="margin-top:12px;align-items:stretch"><textarea class="field" id="chatInput" rows="2" placeholder="例如：请用简单的方式讲解一次函数的图像和性质..." style="flex:1;min-width:180px;min-height:48px"></textarea><button class="action" onclick="sendChat()">发送</button></div>
-  <p class="muted">当前为本地演示辅导模式。接入真实 AI 服务后，才能提供实时生成的个性化回答与联网检索。</p>
- </div>
-</section>
-<section class="page" id="practice">
- <div class="sectionhead"><div><h2 style="margin:0">智能练习</h2><p class="muted">做一做，检验自己的掌握程度</p></div><span class="tag">即时反馈</span></div>
- <div class="glass">
-  <div class="row"><select class="select" id="quizSubject"></select><select class="select" id="quizDifficulty"><option value="全部">全部难度</option><option>基础</option><option>提高</option></select><button class="action" onclick="startQuiz()">开始练习</button></div>
-  <div id="quizArea"><div class="empty">选择学科后，点击「开始练习」生成练习题。</div></div>
- </div>
-</section>
-<section class="page" id="wrong">
- <div class="sectionhead"><div><h2 style="margin:0">我的错题本</h2><p class="muted">整理错因，定期回顾</p></div><button class="softbtn" onclick="exportData()">导出学习数据</button></div>
- <div class="glass"><div class="row"><select class="select" id="wrongFilter"><option value="全部">全部学科</option></select><button class="softbtn" onclick="clearWrong()">清空错题</button></div><div id="wrongList"></div></div>
-</section>
-<section class="page" id="planner">
- <div class="sectionhead"><div><h2 style="margin:0">学习计划</h2><p class="muted">把目标拆成每天可以完成的小任务</p></div></div>
- <div class="grid two"><div class="glass"><h3 style="margin-top:0">添加学习任务</h3><div class="formgrid"><input class="field" id="taskName" placeholder="任务名称"><select class="select" id="taskSubject"></select><input class="field" id="taskDate" type="date"><select class="select" id="taskDuration"><option value="15">15 分钟</option><option value="25" selected>25 分钟</option><option value="45">45 分钟</option><option value="60">60 分钟</option></select></div><button class="action" style="margin-top:12px" onclick="addTask()">添加任务</button></div><div class="glass"><h3 style="margin-top:0">今日完成进度</h3><div style="font-size:28px;font-weight:700" id="planProgress">0%</div><div class="bar"><i id="planBar" style="width:0%"></i></div><p class="muted" id="planCount">已完成 0 项</p></div></div>
- <div class="sectionhead"><h3>全部任务</h3><span class="muted">勾选即可标记完成</span></div><div class="glass" id="taskList"></div>
-</section>
-<section class="page" id="notes">
- <div class="sectionhead"><div><h2 style="margin:0">笔记与资料</h2><p class="muted">记录灵感，整理知识</p></div><button class="action" onclick="addNote()">保存笔记</button></div>
- <div class="glass"><div class="formgrid"><input class="field" id="noteTitle" placeholder="笔记标题"><select class="select" id="noteSubject"></select></div><textarea class="field" id="noteBody" placeholder="写下知识点、解题思路或课堂笔记..." style="margin-top:10px;min-height:130px"></textarea></div>
- <div class="sectionhead"><h3>已保存笔记</h3></div><div class="glass" id="noteList"></div>
-</section>
-<section class="page" id="tools">
- <div class="sectionhead"><div><h2 style="margin:0">学习工具</h2><p class="muted">让专注和复习更有节奏</p></div></div>
- <div class="grid two"><div class="glass"><h3 style="margin-top:0">番茄专注钟</h3><div class="timer" id="timerDisplay">25:00</div><div class="row" style="justify-content:center"><button class="action" id="timerStart" onclick="toggleTimer()">开始专注</button><button class="softbtn" onclick="resetTimer()">重置</button></div><p class="muted" style="text-align:center">完成一轮专注后，记得适当休息。</p></div><div class="glass"><h3 style="margin-top:0">学习工具箱</h3><div class="item"><b>📐 数学公式整理</b><p class="muted">记录常用公式，配合例题理解适用条件。</p></div><div class="item"><b>🗣️ 英语词汇记忆</b><p class="muted">每天积累少量单词，并在句子中使用。</p></div><div class="item"><b>🧠 记忆复习法</b><p class="muted">当天、次日、一周后分别回顾，减少遗忘。</p></div></div></div>
-</section>
-<section class="page" id="profile">
- <div class="sectionhead"><div><h2 style="margin:0">个人学习中心</h2><p class="muted">管理学习阶段与本地数据</p></div></div>
- <div class="glass"><h3 style="margin-top:0">学习档案</h3><div class="formgrid"><label class="muted">昵称<input class="field" id="nickname" placeholder="给自己起个昵称"></label><label class="muted">当前学段<select class="select" id="profileStage" style="width:100%"><option>小学</option><option>初中</option><option>高中</option></select></label></div><button class="action" style="margin-top:12px" onclick="saveProfile()">保存档案</button></div>
- <div class="glass" style="margin-top:14px"><h3 style="margin-top:0">数据管理</h3><p class="muted">学习记录保存在当前浏览器的本地存储中。清除浏览器数据或更换设备可能导致记录丢失，请定期导出备份。</p><div class="row"><button class="softbtn" onclick="exportData()">导出备份 JSON</button><label class="softbtn">导入备份<input type="file" accept="application/json" onchange="importData(event)" hidden></label><button class="softbtn" onclick="resetAll()">清空本地数据</button></div></div>
-</section>
-<div class="footer">知屿 · 全科学习 ｜ 学习内容需结合学校教材与教师要求核对</div>
-</main>
-</div>
-</div>
-<nav class="bottomnav">
- <button class="active" data-page="home"><span>⌂</span>首页</button><button data-page="courses"><span>▤</span>课程</button><button data-page="tutor"><span>✧</span>AI 助手</button><button data-page="practice"><span>✎</span>练习</button><button data-page="profile"><span>♡</span>我的</button>
-</nav>
-<div id="toast" class="toast hide"></div>
+<main id="app"></main>
+<nav id="nav"></nav>
 <script>
-
-const subjects=['语文','数学','英语','物理','化学','生物','历史','地理','道德与法治','科学','信息技术'];
-const icons={'语文':'📖','数学':'📐','英语':'🔤','物理':'⚛️','化学':'🧪','生物':'🌿','历史':'🏛️','地理':'🌏','道德与法治':'⚖️','科学':'🔬','信息技术':'💻'};
-const gradeMap={'小学':['一年级','二年级','三年级','四年级','五年级','六年级'],'初中':['七年级','八年级','九年级'],'高中':['高一','高二','高三']};
-const courseData={
-'数学':[['数与代数','数的认识、运算、方程与函数'],['图形与几何','图形性质、面积体积与证明'],['统计与概率','数据整理、统计图与随机事件'],['函数基础','变量关系、函数图像与性质']],
-'语文':[['基础知识','字音字形、词语、病句与修辞'],['古诗文阅读','文言实词、句式、翻译与赏析'],['现代文阅读','信息提取、理解分析与表达'],['写作训练','审题立意、结构安排与修改']],
-'英语':[['词汇积累','核心词汇、词性与常见搭配'],['语法基础','时态、从句、非谓语与句型'],['阅读理解','主旨、细节、推断与猜词'],['写作表达','句型积累、段落组织与写作']],
-'物理':[['运动与力','机械运动、力与运动规律'],['声与光','声音传播、光的反射与折射'],['电学基础','电路、电流、电压与电阻'],['能量','功、功率、机械能与热学']],
-'化学':[['物质构成','分子、原子、离子与元素'],['化学变化','反应现象、方程式与质量守恒'],['常见物质','酸碱盐、金属与常见气体'],['实验探究','实验操作、现象记录与结论']],
-'生物':[['生命结构','细胞结构与生物体层次'],['生命活动','营养、呼吸、循环与调节'],['遗传进化','遗传规律与生物进化'],['生态系统','种群、群落与生态平衡']],
-'历史':[['中国古代史','重要朝代、制度与文化'],['中国近现代史','近代探索、革命与建设'],['世界史','文明交流、革命与国际关系'],['史料与方法','时间线、史料辨析与历史解释']],
-'地理':[['地球与地图','经纬网、地图判读与地球运动'],['自然地理','气候、地形、水文与自然环境'],['人文地理','人口、城市、产业与交通'],['区域地理','区域特征、差异与发展']],
-'道德与法治':[['成长与心理','自我认识、交往与责任'],['法律基础','权利义务、规则与法治'],['社会与国家','社会生活、国家制度与责任'],['时事与实践','材料分析与观点表达']],
-'科学':[['生命科学','生物体、生态与健康'],['物质科学','物质、运动、能量与变化'],['地球宇宙','地球环境与宇宙探索'],['科学探究','提出问题、设计实验与解释']],
-'信息技术':[['信息与数据','信息处理、数据表示与分析'],['计算思维','算法、流程图与程序设计'],['网络与安全','网络应用、隐私与信息安全'],['数字创作','文档、演示与多媒体制作']]
+// 题目格式：[题干, [选项], 正确下标, 解析]
+const S={
+"语文":{i:"📖",k:[["比喻与拟人","比喻：用相似的事物打比方（本体、喻体、比喻词）。拟人：把事物当作人来写。"],["《论语》两则","学而不思则罔，思而不学则殆。\n知之者不如好之者，好之者不如乐之者。"],["记叙文六要素","时间、地点、人物、起因、经过、结果。"]],
+q:[["“春风又绿江南岸”的作者是？",["李白","王安石","苏轼","杜甫"],1,"出自王安石《泊船瓜洲》。"],["“太阳公公露出了笑脸”用了什么修辞？",["比喻","夸张","拟人","排比"],2,"把太阳当作人来写。"],["《背影》的作者是？",["鲁迅","朱自清","老舍","冰心"],1,"朱自清的回忆性散文。"],["“学而不思则罔”中“罔”的意思是？",["迷惑","危险","疲倦","忘记"],0,"只学习不思考就会迷惑。"],["下列属于“唐宋八大家”的是？",["李清照","辛弃疾","韩愈","白居易"],2,"韩愈位列唐宋八大家之首。"]]},
+"数学":{i:"📐",k:[["勾股定理","直角三角形中：a² + b² = c²（c 为斜边）。"],["一元二次方程求根公式","x = [-b ± √(b²-4ac)] / 2a\nΔ = b²-4ac 决定根的个数。"],["平方差与完全平方","a²-b² = (a+b)(a-b)\n(a±b)² = a²±2ab+b²"]],
+q:[["直角边为 6 和 8，斜边长是？",["9","10","12","14"],1,"√(36+64)=10。"],["方程 x²-5x+6=0 的解是？",["1 和 6","-2 和 -3","2 和 3","-1 和 6"],2,"(x-2)(x-3)=0。"],["三角形内角和是？",["90°","180°","270°","360°"],1,"任意三角形内角和为 180°。"],["函数 y=2x-4 与 x 轴交点是？",["(2,0)","(0,-4)","(-2,0)","(4,0)"],0,"令 y=0，得 x=2。"],["(-3)² 等于？",["-9","-6","6","9"],3,"负数的偶次幂为正。"]]},
+"英语":{i:"🔤",k:[["一般现在时","表示经常性动作或客观事实。主语为第三人称单数时，动词加 s / es。"],["现在完成时","have/has + 过去分词。常与 already、yet、since、for 连用。"],["高频词汇","environment 环境\nimprove 提高\nexperience 经历；经验\nimportant 重要的\ndecide 决定"]],
+q:[["She ___ to school every day.",["go","goes","going","gone"],1,"第三人称单数用 goes。"],["I have lived here ___ 2020.",["for","in","since","at"],2,"since 后接时间点。"],["“environment” 的意思是？",["经验","环境","政府","娱乐"],1,"environment：环境。"],["This book is ___ than that one.",["interesting","more interesting","most interesting","interestinger"],1,"多音节形容词比较级用 more。"],["They ___ TV when I came in.",["watch","are watching","were watching","have watched"],2,"过去某时刻正在进行。"]]},
+"物理":{i:"⚡",k:[["速度","v = s / t，单位 m/s。1 m/s = 3.6 km/h。"],["欧姆定律","I = U / R"],["密度","ρ = m / V。水的密度为 1.0×10³ kg/m³。"]],
+q:[["36 km/h 等于多少 m/s？",["10","36","100","3.6"],0,"36÷3.6=10。"],["电压 6V、电阻 3Ω，电流为？",["0.5A","2A","9A","18A"],1,"I=U/R=2A。"],["光在下列哪种环境中传播最快？",["水","玻璃","真空","空气"],2,"真空中约 3×10⁸ m/s。"],["力的单位是？",["焦耳","瓦特","帕斯卡","牛顿"],3,"力的单位是牛顿 N。"],["声音不能在哪里传播？",["真空","水","钢铁","空气"],0,"声音传播需要介质。"]]},
+"化学":{i:"🧪",k:[["空气成分（体积）","氮气约 78%，氧气约 21%，稀有气体约 0.94%，二氧化碳约 0.03%。"],["常见化学式","水 H₂O，二氧化碳 CO₂，氯化钠 NaCl，碳酸钙 CaCO₃。"],["质量守恒定律","参加反应的各物质质量总和 = 生成物质量总和。"]],
+q:[["空气中含量最多的气体是？",["氧气","氮气","二氧化碳","氢气"],1,"氮气约占 78%。"],["下列属于化学变化的是？",["冰融化","纸撕碎","铁生锈","酒精挥发"],2,"铁生锈生成了新物质。"],["pH=3 的溶液呈？",["酸性","中性","碱性","无法判断"],0,"pH<7 为酸性。"],["元素符号 Fe 表示？",["氟","铜","钙","铁"],3,"Fe 是铁。"],["实验室稀释浓硫酸应？",["水倒入酸中","酸沿器壁慢慢倒入水中并搅拌","同时倒入空烧杯","不用搅拌"],1,"酸入水、慢倒、搅拌，防止液体飞溅。"]]},
+"生物":{i:"🌱",k:[["光合作用","二氧化碳 + 水 →（光、叶绿体）有机物 + 氧气。"],["细胞结构","植物细胞比动物细胞多了细胞壁，通常还有叶绿体和大液泡。"],["血液循环","体循环：左心室出发回到右心房。肺循环：右心室出发回到左心房。"]],
+q:[["光合作用的场所是？",["线粒体","叶绿体","细胞核","液泡"],1,"叶绿体含叶绿素。"],["遗传物质主要存在于？",["细胞膜","细胞质","细胞核","细胞壁"],2,"细胞核含 DNA。"],["人体最大的器官是？",["皮肤","肝脏","肺","大脑"],0,"皮肤面积和重量都很大。"],["运输氧气的血细胞是？",["白细胞","血小板","淋巴细胞","红细胞"],3,"红细胞中的血红蛋白携带氧。"],["植物呼吸作用发生在？",["只在白天","只在夜晚","白天和夜晚","只在冬天"],2,"活细胞时刻都在呼吸。"]]},
+"历史":{i:"🏺",k:[["秦朝统一","公元前 221 年秦灭六国，统一文字、货币、度量衡。"],["鸦片战争","1840 年爆发，1842 年签订《南京条约》，中国开始沦为半殖民地半封建社会。"],["新中国成立","1949 年 10 月 1 日中华人民共和国成立。"]],
+q:[["中国历史上第一个统一的中央集权王朝是？",["夏","周","秦","汉"],2,"秦朝于公元前 221 年统一。"],["鸦片战争爆发于哪一年？",["1840","1894","1900","1911"],0,"1840 年。"],["造纸术的重要改进者是？",["毕昇","蔡伦","张衡","祖冲之"],1,"东汉蔡伦改进造纸术。"],["辛亥革命发生于？",["1898","1919","1921","1911"],3,"1911 年。"],["新航路开辟中到达美洲的航海家是？",["达·伽马","哥伦布","麦哲伦","郑和"],1,"1492 年哥伦布到达美洲。"]]},
+"地理":{i:"🌍",k:[["地球运动","自转一周约一天，产生昼夜交替；公转一周约一年，产生四季变化。"],["中国地势","西高东低，呈三级阶梯分布。"],["经纬线","纬线指示东西方向，经线指示南北方向。赤道是最长的纬线。"]],
+q:[["世界最大的大洋是？",["大西洋","印度洋","太平洋","北冰洋"],2,"太平洋面积最大。"],["中国最长的河流是？",["长江","黄河","珠江","黑龙江"],0,"长江约 6300 千米。"],["昼夜交替主要由什么引起？",["公转","自转","月球引力","太阳自转"],1,"地球自转。"],["世界最高峰是？",["乔戈里峰","干城章嘉峰","洛子峰","珠穆朗玛峰"],3,"珠峰海拔约 8849 米。"],["0° 纬线是？",["北回归线","本初子午线","赤道","南极圈"],2,"赤道为 0° 纬线。"]]},
+"政治":{i:"⚖️",k:[["宪法地位","宪法是国家的根本法，具有最高的法律效力。"],["根本政治制度","人民代表大会制度。"],["未成年人保护","家庭、学校、社会、网络、政府、司法六大保护。"]],
+q:[["我国的根本大法是？",["刑法","民法典","宪法","教育法"],2,"宪法具有最高法律效力。"],["我国的根本政治制度是？",["人民代表大会制度","政治协商制度","民族区域自治制度","基层自治制度"],0,"人大制度是根本政治制度。"],["国家宪法日是？",["10 月 1 日","12 月 4 日","3 月 15 日","5 月 4 日"],1,"每年 12 月 4 日。"],["全国最高国家权力机关是？",["国务院","最高人民法院","全国政协","全国人民代表大会"],3,"全国人大。"],["遇到网络诈骗，正确做法是？",["转账试试","告诉家长并报警","自己私下解决","把验证码发给对方"],1,"保留证据，及时求助。"]]}
 };
-const questionBank=[
-{subject:'数学',difficulty:'基础',q:'若 2x + 3 = 11，则 x 等于多少？',opts:['3','4','5','7'],a:1,why:'先两边同时减去 3，得到 2x = 8；再两边同时除以 2，得到 x = 4。'},
-{subject:'数学',difficulty:'提高',q:'一次函数 y = 2x - 1 的图像经过哪个点？',opts:['(0,1)','(1,1)','(2,5)','(1,3)'],a:1,why:'把 x=1 代入，y=2×1-1=1，所以图像经过 (1,1)。'},
-{subject:'英语',difficulty:'基础',q:'Choose the correct sentence.',opts:['She go to school.','She goes to school.','She going school.','She gone to school.'],a:1,why:'一般现在时中，主语为第三人称单数 she，谓语动词通常加 -s。'},
-{subject:'语文',difficulty:'基础',q:'“学而不思则罔，思而不学则殆”强调了什么？',opts:['只要勤奋就够了','学习与思考要结合','应该多做题','记忆比理解重要'],a:1,why:'这句话强调学习和思考相结合，不能偏废任何一方。'},
-{subject:'物理',difficulty:'基础',q:'在国际单位制中，力的单位是？',opts:['焦耳','瓦特','牛顿','帕斯卡'],a:2,why:'力的国际单位是牛顿，简称牛，符号 N。'},
-{subject:'化学',difficulty:'基础',q:'水的化学式是？',opts:['CO₂','H₂O','O₂','NaCl'],a:1,why:'一个水分子由两个氢原子和一个氧原子构成，化学式为 H₂O。'},
-{subject:'生物',difficulty:'基础',q:'生物体结构和功能的基本单位是？',opts:['组织','器官','细胞','系统'],a:2,why:'除病毒外，细胞是生物体结构和功能的基本单位。'},
-{subject:'历史',difficulty:'基础',q:'历史学习中，了解事件先后顺序常用什么方法？',opts:['绘制时间轴','只背人物','只看地图','随机记忆'],a:0,why:'时间轴能直观呈现事件的时间顺序及其联系。'},
-{subject:'地理',difficulty:'基础',q:'地球自转产生的主要地理现象之一是？',opts:['四季变化','昼夜交替','板块运动','海陆变迁'],a:1,why:'地球绕地轴自转，使地球不同地区交替面向太阳，形成昼夜交替。'},
-{subject:'道德与法治',difficulty:'基础',q:'面对网络信息，比较恰当的做法是？',opts:['看到就转发','只看标题判断','核实来源与事实','相信点赞最多的内容'],a:2,why:'要提高媒介素养，注意核实信息来源、时间和事实依据。'}
-];
-let data=loadData(),currentQuiz=null,quizIndex=0,quizScore=0,quizWrong=[],timerSeconds=1500,timerHandle=null;
-function loadData(){try{const v=JSON.parse(window.localStorage.getItem('zhiyuStudy')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}}
-function save(){try{window.localStorage.setItem('zhiyuStudy',JSON.stringify(data));}catch(e){console.warn('本地存储不可用：',e)}renderAll()}
-function initData(){if(!['小学','初中','高中'].includes(data.stage))data.stage='初中';data.tasks=Array.isArray(data.tasks)?data.tasks:[];data.notes=Array.isArray(data.notes)?data.notes:[];data.wrong=Array.isArray(data.wrong)?data.wrong:[];data.minutes=Number(data.minutes)||0;data.profile=data.profile&&typeof data.profile==='object'?data.profile:{nickname:'',stage:data.stage};if(!['小学','初中','高中'].includes(data.profile.stage))data.profile.stage=data.stage;}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hide');setTimeout(()=>t.classList.add('hide'),2200)}
-function fillGrades(stage,el){el.innerHTML=gradeMap[stage].map(x=>`<option>${x}</option>`).join('')}
-function fillSubjects(el,all=true){el.innerHTML=(all?['全部学科',...subjects]:subjects).map(x=>`<option>${x}</option>`).join('')}
-function setStage(stage){data.stage=stage;document.getElementById('globalStage').value=stage;fillGrades(stage,document.getElementById('globalGrade'));fillGrades(stage,document.getElementById('courseGrade'));document.getElementById('courseStage').value=stage;document.getElementById('profileStage').value=stage;save()}
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='courses')renderCourses();if(page==='wrong')renderWrong();if(page==='planner')renderTasks();if(page==='notes')renderNotes();window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-document.getElementById('globalStage').addEventListener('change',e=>setStage(e.target.value));
-document.getElementById('courseStage').addEventListener('change',e=>{setStage(e.target.value);renderCourses()});
-document.getElementById('globalGrade').addEventListener('change',e=>{document.getElementById('courseGrade').value=e.target.value});
-document.getElementById('courseSubject').addEventListener('change',renderCourses);
-document.getElementById('courseSearch').addEventListener('input',renderCourses);
-function renderSubjects(){let box=document.getElementById('quickSubjects');box.innerHTML=subjects.map(s=>`<button class="glass subject" onclick="openSubject('${s}')"><span class="subicon">${icons[s]}</span><span><b>${s}</b><small>课程 · 练习 · 知识点</small></span></button>`).join('')}
-function openSubject(s){go('courses');document.getElementById('courseSubject').value=s;renderCourses()}
-function renderCourses(){let s=document.getElementById('courseSubject').value||'全部学科',q=document.getElementById('courseSearch').value.trim(),list=s==='全部学科'?subjects:[s];let out='';list.forEach(sub=>(courseData[sub]||[]).forEach((c,i)=>{if(q&&!(`${sub}${c[0]}${c[1]}`).includes(q))return;out+=`<div class="item"><div class="row" style="justify-content:space-between"><div><span class="tag">${sub}</span> <b style="margin-left:6px">${c[0]}</b></div><button class="softbtn" onclick="studyTopic('${sub}','${c[0]}')">开始学习 →</button></div><p class="muted">${c[1]}</p><div class="bar"><i style="width:${[25,40,15,0][i%4]}%"></i></div></div>`}));document.getElementById('courseList').innerHTML=out||'<div class="empty">没有找到匹配的课程内容。</div>'}
-function studyTopic(s,t){go('tutor');document.getElementById('tutorSubject').value=s;document.getElementById('chatInput').value=`请给我讲解「${t}」，适合${document.getElementById('globalGrade').value}学生，先讲基础概念，再举例说明，并给我一道练习题。`;toast('已把学习主题带入 AI 助手')}
-function addTask(){let name=document.getElementById('taskName').value.trim();if(!name){toast('请先填写任务名称');return}data.tasks.push({id:Date.now(),name,subject:document.getElementById('taskSubject').value,date:document.getElementById('taskDate').value||new Date().toISOString().slice(0,10),duration:+document.getElementById('taskDuration').value,done:false});document.getElementById('taskName').value='';save();toast('任务已添加')}
-function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
-function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
-function renderTasks(){let list=document.getElementById('taskList'),home=document.getElementById('homeTasks');let today=new Date().toISOString().slice(0,10),arr=data.tasks.slice().sort((a,b)=>a.date.localeCompare(b.date));let todayArr=arr.filter(t=>t.date===today);let done=todayArr.filter(t=>t.done).length,p=todayArr.length?Math.round(done/todayArr.length*100):0;document.getElementById('planProgress').textContent=p+'%';document.getElementById('planBar').style.width=p+'%';document.getElementById('planCount').textContent=`已完成 ${done} / ${todayArr.length} 项`;let html=arr.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><span style="flex:1">${esc(t.name)} <small class="muted">· ${t.subject} · ${t.date} · ${t.duration}分钟</small></span><button class="softbtn" onclick="deleteTask(${t.id})">删除</button></div>`).join('')||'<div class="empty">还没有学习任务，添加一个小目标吧。</div>';list.innerHTML=html;home.innerHTML=todayArr.slice(0,5).map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><span>${esc(t.name)}</span></div>`).join('')||'<div class="empty">今天还没有安排任务。</div>';document.getElementById('statTasks').textContent=done}
-function addNote(){let title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteBody').value.trim();if(!title||!body){toast('请填写标题和笔记内容');return}data.notes.unshift({id:Date.now(),title,body,subject:document.getElementById('noteSubject').value,date:new Date().toLocaleDateString()});document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';save();toast('笔记已保存')}
-function deleteNote(id){data.notes=data.notes.filter(n=>n.id!==id);save()}
-function renderNotes(){document.getElementById('noteList').innerHTML=data.notes.map(n=>`<div class="item"><div class="row" style="justify-content:space-between"><h4>${esc(n.title)}</h4><span class="tag">${n.subject} · ${n.date}</span></div><p style="white-space:pre-wrap;font-size:13px;line-height:1.7">${esc(n.body)}</p><button class="softbtn" onclick="deleteNote(${n.id})">删除</button></div>`).join('')||'<div class="empty">还没有笔记，写下今天学到的内容吧。</div>'}
-function startQuiz(){let s=document.getElementById('quizSubject').value,d=document.getElementById('quizDifficulty').value;let pool=questionBank.filter(q=>(s==='全部学科'||q.subject===s)&&(d==='全部'||q.difficulty===d));if(!pool.length){toast('这个筛选条件下暂时没有示例题');return}currentQuiz=pool.sort(()=>Math.random()-.5);quizIndex=0;quizScore=0;quizWrong=[];showQuestion()}
-function showQuestion(){let area=document.getElementById('quizArea');if(quizIndex>=currentQuiz.length){area.innerHTML=`<div class="empty"><div style="font-size:35px">🎉</div><h3>练习完成</h3><p>本次答对 ${quizScore} / ${currentQuiz.length} 题</p><button class="action" onclick="startQuiz()">再练一次</button></div>`;return}let q=currentQuiz[quizIndex];area.innerHTML=`<div class="sectionhead"><span class="tag">${q.subject} · ${q.difficulty}</span><span class="muted">${quizIndex+1} / ${currentQuiz.length}</span></div><div class="question">${esc(q.q)}</div>${q.opts.map((o,i)=>`<button class="option" onclick="answerQuiz(${i})">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}<div id="quizFeedback"></div>`}
-function answerQuiz(i){let q=currentQuiz[quizIndex],buttons=document.querySelectorAll('.option');buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===i&&i!==q.a)b.classList.add('wrong')});let ok=i===q.a;if(ok)quizScore++;else{quizWrong.push(q);if(!data.wrong.some(w=>w.q===q.q))data.wrong.unshift({...q,myAnswer:q.opts[i],date:new Date().toLocaleDateString()});localStorage.setItem('zhiyuStudy',JSON.stringify(data))}document.getElementById('quizFeedback').innerHTML=`<div class="answer">${ok?'回答正确！':'再复习一下。'}<br><b>解析：</b>${q.why}<br><button class="action" style="margin-top:10px" onclick="quizIndex++;showQuestion()">下一题</button></div>`;renderStats()}
-function renderWrong(){let f=document.getElementById('wrongFilter').value||'全部',arr=data.wrong.filter(w=>f==='全部'||w.subject===f);document.getElementById('wrongList').innerHTML=arr.map((w,i)=>`<div class="item"><div class="row"><span class="tag">${w.subject}</span><span class="muted">${w.date||''}</span></div><h4 style="margin-top:9px">${esc(w.q)}</h4><p class="muted">你的答案：${esc(w.myAnswer||'未记录')}　正确答案：${esc(w.opts[w.a])}</p><div class="answer">${w.why}</div><div class="row" style="margin-top:9px"><button class="softbtn" onclick="removeWrong(${data.wrong.indexOf(w)})">已掌握，移出错题本</button></div></div>`).join('')||'<div class="empty">这里还没有错题。练习中答错的题目会自动收集到这里。</div>'}
-function removeWrong(i){data.wrong.splice(i,1);save()}
-function clearWrong(){if(confirm('确定清空全部错题吗？')){data.wrong=[];save()}}
-function renderStats(){document.getElementById('statNotes').textContent=data.notes.length;document.getElementById('statWrong').textContent=data.wrong.length;document.getElementById('statMinutes').textContent=data.minutes||0}
-function renderAll(){renderTasks();renderNotes();renderWrong();renderStats();renderCourses()}
-function sendChat(){let input=document.getElementById('chatInput'),msg=input.value.trim();if(!msg)return;let chat=document.getElementById('chat');chat.innerHTML+=`<div class="bubble user">${esc(msg)}</div>`;let mode=document.getElementById('tutorMode').value,sub=document.getElementById('tutorSubject').value;let reply=localTutor(msg,mode,sub);chat.innerHTML+=`<div class="bubble bot">${esc(reply)}</div>`;chat.scrollTop=chat.scrollHeight;input.value=''}
-function localTutor(msg,mode,sub){let intro=`我先和你一起梳理「${sub}」这部分内容。\\n\\n`;if(mode==='制定复习计划')return intro+'建议按以下步骤安排：\\n1. 用 10 分钟回顾课本标题和核心概念。\\n2. 用 15 分钟整理不熟悉的知识点。\\n3. 用 20 分钟完成基础练习。\\n4. 用 5 分钟记录错因并安排复习。\\n\\n你可以告诉我考试日期和每天可用时间，我再帮你细化。';if(mode==='英语练习')return '我们来做英语练习。请先尝试用英语写 3 句话介绍今天做过的事。我可以帮你检查语法、词汇和表达。\\n\\n如果你有具体句子，请直接发给我。';if(mode==='作文建议')return '请把作文题目和正文发给我。我可以从审题立意、结构、内容、语言表达四个方面给出修改建议。\\n\\n建议先明确中心，再检查每段是否围绕中心展开。';return intro+'针对你的问题，可以先用这个学习框架：\\n1. **明确概念**：先找出题目或知识点中的关键词。\\n2. **拆分条件**：把已知条件和需要求解的内容分开。\\n3. **联系基础**：回想课本中对应的定义、公式或规律。\\n4. **逐步验证**：每一步都检查是否符合题目条件。\\n\\n你可以继续补充完整题目、你的解题过程或课本知识点，我再帮你具体分析。\\n\\n提示：当前是本地演示模式，这不是实时 AI 生成的学科答案；涉及具体题目时请以教材、老师讲解和可靠资料核对。'}
-function clearChat(){document.getElementById('chat').innerHTML='<div class="bubble bot">对话已清空。你想从哪个知识点开始？</div>'}
-function toggleTimer(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;document.getElementById('timerStart').textContent='继续专注';return}document.getElementById('timerStart').textContent='暂停';timerHandle=setInterval(()=>{timerSeconds--;if(timerSeconds<=0){clearInterval(timerHandle);timerHandle=null;data.minutes=(data.minutes||0)+25;save();toast('专注完成！休息一下吧 ☁️');timerSeconds=1500;document.getElementById('timerStart').textContent='开始专注'}updateTimer()},1000)}
-function resetTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null;timerSeconds=1500;document.getElementById('timerStart').textContent='开始专注';updateTimer()}
-function updateTimer(){document.getElementById('timerDisplay').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}
-function saveProfile(){data.profile={nickname:document.getElementById('nickname').value,stage:document.getElementById('profileStage').value};setStage(data.profile.stage);toast('学习档案已保存')}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='知屿学习数据备份.json';a.click();URL.revokeObjectURL(url);toast('备份文件已生成')}
-function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v||typeof v!=='object')throw 0;data=v;initData();save();toast('数据导入成功')}catch(x){toast('文件格式不正确，导入失败')}};r.readAsText(file)}
-function resetAll(){if(confirm('确定清空所有本地学习记录吗？此操作不可撤销，建议先导出备份。')){localStorage.removeItem('zhiyuStudy');data={};initData();save();toast('本地数据已清空')}}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function init(){initData();fillGrades(data.stage,document.getElementById('globalGrade'));fillGrades(data.stage,document.getElementById('courseGrade'));document.getElementById('globalStage').value=data.stage;document.getElementById('courseStage').value=data.stage;document.getElementById('profileStage').value=data.profile.stage||data.stage;fillSubjects(document.getElementById('courseSubject'));fillSubjects(document.getElementById('tutorSubject'),false);fillSubjects(document.getElementById('quizSubject'));fillSubjects(document.getElementById('taskSubject'),false);fillSubjects(document.getElementById('noteSubject'),false);fillSubjects(document.getElementById('wrongFilter'));document.getElementById('wrongFilter').addEventListener('change',renderWrong);document.getElementById('nickname').value=data.profile.nickname||'';document.getElementById('taskDate').value=new Date().toISOString().slice(0,10);document.getElementById('todayLabel').textContent='📅 '+new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});renderSubjects();renderAll();updateTimer();document.getElementById('welcomeText').textContent=(data.profile.nickname?data.profile.nickname+'，':'')+'一点点积累，也会成为很大的进步。'}
-// Start only after the document is ready; isolate startup errors so navigation remains available.
-function safeInit(){try{init();}catch(err){console.error('知屿初始化错误：',err);toast('部分数据初始化失败，请尝试清理本地学习数据后刷新');}}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',safeInit,{once:true});}else{safeInit();}
-
-// Delegated navigation for mobile and embedded browsers. Capture phase avoids nested element issues.
-document.addEventListener('click',function(event){let node=event.target;while(node&&node!==document){if(node.matches&&node.matches('[data-page]')){event.preventDefault();event.stopPropagation();go(node.getAttribute('data-page'));return;}node=node.parentElement;}},true);
-// Ensure inline action functions remain callable in restrictive WebViews.
-// Classic-script function declarations are exposed to inline onclick handlers.
-
+const KEY="zhiyu-study-v2",$=id=>document.getElementById(id);
+let gradeLevel="高三";
+// 高中题库：按新课标主干知识与近年常见设问方式编写的原创变式题；非逐字历年真题。
+const HS={
+"语文":[
+["下列关于论述类文本论证方法的表述，正确的是？",["引用名言只能增强文采，不能作为论据","对比论证通过比较突出观点或差异","举例论证不需要分析例子与观点的关系","比喻论证等同于举例论证"],1,"对比论证通过对照形成鲜明差异；论据之后仍需分析其如何支撑论点。"],
+["阅读古诗时，分析“意象”的核心是？",["只解释字面意思","只判断押韵方式","结合形象特点、情感和语境理解其表达作用","只统计出现次数"],2,"意象是融入主观情感的客观物象，需联系语境、情感与表达效果。"],
+["文言文中“所以”常见的一种用法是？",["用来……的办法/原因","表示转折","表示假设","表示禁止"],0,"“所以”常可解释为“用来……的”“……的原因”，需结合上下文判断。"],
+["文学类文本阅读中，分析环境描写的作用，通常不包括？",["交代故事发生的背景","烘托人物心情","推动情节或营造氛围","直接替代人物全部心理活动"],3,"环境描写可交代背景、渲染气氛、烘托人物、推动情节，但不能简单替代心理描写。"],
+["作文论证中，最能增强论证严密性的是？",["反复使用感叹句","提出分论点并用材料分析建立逻辑联系","只堆砌名人名言","完全回避反方观点"],1,"分论点、论据和分析之间形成清晰逻辑链，能增强论证的严密性。"],
+["古诗词鉴赏题要求分析炼字，较完整的答题路径是？",["只翻译该字","指出字义、描绘画面并分析情感/表达效果","只判断词性","只写作者生平"],1,"炼字题应解释词义、还原语境画面，并说明其表达效果和情感作用。"]],
+"数学":[
+["函数 f(x)=x³−3x 在区间 [−2,2] 上的最大值为？",["2","0","4","−2"],0,"f′(x)=3(x²−1)，驻点为±1；比较端点与驻点函数值：f(−2)=−2，f(−1)=2，f(1)=−2，f(2)=2。更正：最大值为2。"],
+["已知等差数列首项 a₁=2，公差 d=3，则前 n 项和 Sₙ 为？",["(3n²+n)/2","(3n²−n)/2","3n²+2n","n²+3n"],0,"Sₙ=n[2a₁+(n−1)d]/2=n(3n+1)/2。"],
+["若随机变量 X~N(μ,σ²)，则 P(μ−σ<X<μ+σ) 约为？",["0.50","0.6827","0.9545","0.9973"],1,"正态分布的 3σ 经验法则：μ±σ 内概率约 68.27%。"],
+["椭圆 x²/25+y²/9=1 的离心率为？",["3/5","4/5","5/4","2/5"],1,"a=5，b=3，c=√(25−9)=4，e=c/a=4/5。"],
+["函数 y=ln(2x−1) 的定义域是？",["x>0","x>1/2","x≥1/2","全体实数"],1,"对数真数必须大于0：2x−1>0，故 x>1/2。"],
+["向量 a=(1,2)，b=(2,−1)，则 a·b 等于？",["0","1","−1","4"],0,"a·b=1×2+2×(−1)=0，两个向量垂直。"],
+["已知 sinα=3/5，且 α 为锐角，则 cosα=？",["3/5","4/5","±4/5","5/4"],1,"由 sin²α+cos²α=1，且锐角余弦为正，得 cosα=4/5。"],
+["函数 f(x)=eˣ 的导数是？",["xeˣ","eˣ","ln x","1/x"],1,"指数函数 eˣ 的导数仍为 eˣ。"]],
+"英语":[
+["The book, together with three magazines, ___ on the desk.",["are","is","were","have been"],1,"主语中心词是 The book；together with 不改变主谓一致，故用 is。"],
+["I would have called you if I ___ your number.",["know","knew","had known","have known"],2,"与过去事实相反的虚拟条件句：if 从句用 had done，主句 would have done。"],
+["The research ___ next month is expected to attract attention.",["publishing","published","to be published","having published"],2,"research 与 publish 是被动关系，且动作将来发生，用 to be published。"],
+["词义猜测题中，判断生词含义最可靠的做法是？",["只凭词形猜测","结合上下文逻辑、同义解释和转折关系","直接跳过整句","只看句子长度"],1,"词义猜测需综合上下文语义、逻辑关系、解释性信息和构词法。"],
+["Which sentence is grammatically correct?",["Not only he is clever but also kind.","Not only is he clever, but he is also kind.","Not only he clever, but also kind.","Not only does he is clever."],1,"Not only 位于句首时，前一分句通常部分倒装：Not only is he..."],
+["阅读理解主旨题，最合适的解题策略是？",["只依据第一句","通读把握段落关系，区分主旨与细节","选择含有原文最多词汇的选项","用个人常识替代文本"],1,"主旨题要综合全文结构、主题句和作者意图，避免以局部细节代替中心。"]],
+"物理":[
+["物体做匀变速直线运动，初速度 2 m/s，加速度 3 m/s²，2 s 末速度为？",["4 m/s","6 m/s","8 m/s","10 m/s"],2,"v=v₀+at=2+3×2=8 m/s。"],
+["质量为 2 kg 的物体受到 6 N 合力，其加速度大小为？",["2 m/s²","3 m/s²","6 m/s²","12 m/s²"],1,"由牛顿第二定律 F=ma，a=6/2=3 m/s²。"],
+["理想变压器原线圈匝数 1000，副线圈匝数 200，原线圈电压 220 V，副线圈电压为？",["22 V","44 V","110 V","440 V"],1,"U₁/U₂=n₁/n₂，U₂=220×200/1000=44 V。"],
+["带电粒子垂直进入匀强磁场做匀速圆周运动，洛伦兹力提供？",["切向加速度","向心力","重力","电场力"],1,"洛伦兹力始终垂直速度，充当向心力，改变速度方向。"],
+["一定质量理想气体等温膨胀，内能变化为？",["增加","减少","不变","无法判断"],2,"理想气体内能只由温度决定；等温过程温度不变，内能不变。"],
+["电容器两极板间电压保持不变，插入相对介电常数大于1的电介质后，电容如何变化？",["变大","变小","不变","变为零"],0,"介质使电容增大；在电压不变时 Q=CU，极板电荷量也随之增大。"]],
+"化学":[
+["下列反应中，属于氧化还原反应的是？",["HCl+NaOH=NaCl+H₂O","CaCO₃=CaO+CO₂↑","2Na+2H₂O=2NaOH+H₂↑","AgNO₃+NaCl=AgCl↓+NaNO₃"],2,"Na 从0价升至+1价，H从+1价降至0价，发生电子转移。"],
+["常温下，pH=3 的盐酸稀释 100 倍后，pH 最接近？",["1","3","5","7"],2,"强酸稀释100倍，氢离子浓度约降100倍，pH约增加2，接近5。"],
+["在原电池中，电子由？",["正极流向负极","负极经外电路流向正极","电解质内部流动","盐桥流向导线"],1,"原电池外电路中电子由负极流向正极；电解质中靠离子迁移导电。"],
+["乙醇在铜催化、加热条件下被氧化，主要产物是？",["乙酸","乙醛","乙烷","乙烯"],1,"乙醇催化氧化生成乙醛和水。"],
+["对于可逆反应，升高温度后平衡向吸热方向移动，体现了？",["勒夏特列原理","质量守恒定律","阿伏加德罗定律","盖斯定律"],0,"升温相当于增加热量，平衡向吸热方向移动。"],
+["配制一定物质的量浓度溶液，定容时视线应？",["俯视刻度线","仰视刻度线","与凹液面最低处相平","随意观察"],2,"定容时视线与刻度线相平，液面凹液面最低处与刻度线相切。"]],
+"生物":[
+["DNA 复制的基本方式是？",["全保留复制","半保留复制","分散复制","随机复制"],1,"DNA 复制以亲代两条链为模板，每个子代 DNA 含一条旧链和一条新链。"],
+["减数分裂过程中，同源染色体分离发生在？",["减数第一次分裂后期","减数第二次分裂后期","有丝分裂前期","间期"],0,"减数第一次分裂后期同源染色体分离，非同源染色体自由组合。"],
+["生态系统能量流动的特点是？",["循环流动、逐级递增","单向流动、逐级递减","双向流动、保持不变","可以逆向传递"],1,"能量沿食物链单向流动并逐级递减，不能循环利用。"],
+["在艾弗里肺炎链球菌转化实验中，证明遗传物质主要是 DNA 的关键处理是？",["加入蛋白酶","加入 RNA 酶","加入 DNA 酶","加热全部细菌"],2,"DNA 酶处理后转化现象消失，说明 DNA 是转化因子。"],
+["人体体液免疫中，能产生抗体的细胞是？",["辅助性T细胞","浆细胞","细胞毒性T细胞","吞噬细胞"],1,"B细胞接受刺激后可分化为浆细胞，浆细胞分泌抗体。"],
+["种群数量呈“S”形增长的主要原因是？",["环境阻力随种群密度增加而增强","资源无限","没有天敌","出生率始终不变"],0,"资源、空间和天敌等环境阻力随种群密度增加而增强，种群趋于环境容纳量。"]],
+"历史":[
+["中国古代中央官制中，隋唐时期完善并确立的制度是？",["三公九卿制","三省六部制","内阁制","军机处"],1,"隋唐时期三省六部制成熟，有利于分工与相互牵制。"],
+["洋务运动的主要指导思想是？",["民主与科学","师夷长技以自强","君主立宪","平均地权"],1,"洋务派主张学习西方先进技术，以维护清王朝统治。"],
+["新文化运动前期高举的两面旗帜是？",["自由、平等","民主、科学","民族、民权","实业、教育"],1,"新文化运动倡导民主与科学，推动思想解放。"],
+["罗斯福新政的突出特点是？",["完全放任市场","国家加强对经济的干预","废除私有制","取消对外贸易"],1,"新政通过立法、公共工程和金融监管等方式加强国家干预。"],
+["第二次世界大战后，推动欧洲走向联合的重要背景是？",["欧洲殖民体系扩张","冷战格局与恢复经济的需要","工业革命开始","封建制度复辟"],1,"战后欧洲面临恢复经济、提升国际地位和应对冷战的共同需求。"],
+["改革开放以来我国经济体制改革的目标方向是建立？",["计划经济体制","社会主义市场经济体制","自然经济体制","殖民地经济体制"],1,"中共十四大明确提出建立社会主义市场经济体制的目标。"]],
+"地理":[
+["影响我国东部季风区降水时空分布的主要因素是？",["地形和洋流","海陆热力性质差异与季风环流","地球自转速度","地壳运动"],1,"海陆热力性质差异形成季风，夏季风进退影响雨带推移与降水。"],
+["人口迁移对迁入地可能产生的积极影响是？",["必然导致资源枯竭","补充劳动力并促进产业发展","一定降低城市化水平","完全消除老龄化"],1,"人口迁入可补充劳动力、扩大消费，但也可能带来公共服务压力。"],
+["河流冲积扇通常形成于？",["河流入海口","河流流出山口、地势变缓处","山顶分水岭","深海海沟"],1,"河流出山口后流速降低，携带物质沉积形成扇状堆积地貌。"],
+["城市中心商务区土地利用集聚的主要原因是？",["地租最低","交通便捷、信息通达且付租能力强","环境最安静","农业用地广阔"],1,"CBD对交通、信息和可达性要求高，商业付租能力强。"],
+["全球气候变暖背景下，海平面上升的主要原因之一是？",["海水热膨胀和陆地冰川融化","海水盐度持续增加","地球自转加快","洋流完全停止"],0,"海水升温膨胀、陆地冰川和冰盖融化都会增加海洋水量或体积。"],
+["评价区域农业可持续发展，最应综合考虑？",["只看短期产量","自然条件、市场、技术与生态环境承载力","只看劳动力数量","只看地形"],1,"农业布局需统筹自然、社会经济条件及资源环境约束。"]],
+"政治":[
+["我国社会主义市场经济体制中，市场在资源配置中起？",["决定性作用","基础性但无关紧要的作用","唯一作用","完全替代政府的作用"],0,"市场在资源配置中起决定性作用，同时更好发挥政府作用。"],
+["全国人民代表大会行使的职权不包括？",["立法权","决定权","任免权","企业日常经营管理权"],3,"人大依法行使立法、决定、任免、监督等职权，不直接管理企业日常经营。"],
+["我国国家机构坚持民主集中制原则，主要体现为？",["各机关完全独立","在民主基础上集中、在集中指导下民主","地方可以否定中央决定","权力不受监督"],1,"民主集中制是我国国家机构组织和活动的重要原则。"],
+["我国外交政策的基本立场是？",["独立自主","结盟对抗","霸权主义","孤立主义"],0,"独立自主是我国外交政策的基本立场。"],
+["基层群众自治制度中，村民自治的有效形式包括？",["村民会议和村民代表会议","中央人民政府常务会议","全国人大常委会","人民法院审判委员会"],0,"村民通过村民会议、村民代表会议等形式参与基层公共事务管理。"],
+["高质量发展要求贯彻的新发展理念是？",["创新、协调、绿色、开放、共享","高速、粗放、封闭、单一、竞争","增长、出口、投资、消费、储蓄","公平、平均、停滞、保护、垄断"],0,"新发展理念包括创新、协调、绿色、开放、共享。"]]
+};
+const day=(d=new Date())=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fresh=()=>({log:{},sub:{},wrong:{},box:{},todo:[],custom:[],goal:20,min:{}});
+let D=fresh();try{const old=localStorage.getItem(KEY)||localStorage.getItem("xueba-v1");D=Object.assign(D,JSON.parse(old)||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+let tab="首页",view=null,quiz=null,flash=null,left=1500,timer=null,endAt=0,msg="";
+const qs=n=>(gradeLevel!=="初中"?S[n].q.concat(HS[n]||[]):S[n].q).concat(D.custom.filter(c=>c.s===n).map(c=>c.q));
+const all=()=>Object.keys(S).flatMap(n=>qs(n).map(q=>({s:n,q})));
+const today=()=>D.log[day()]||0;
+function streak(){let n=0,d=new Date();if(!D.log[day(d)])d.setDate(d.getDate()-1);while(D.log[day(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(list,title){if(!list.length)return;quiz={list:shuffle(list).slice(0,10),i:0,right:0,pick:null,title};render()}
+function answer(n){if(quiz.pick!==null)return;const {s,q}=quiz.list[quiz.i],ok=n===q[2],id=s+"|"+q[0];quiz.pick=n;
+ D.log[day()]=today()+1;const t=D.sub[s]||(D.sub[s]=[0,0]);t[0]++;
+ if(ok){quiz.right++;t[1]++;if(id in D.wrong&&++D.wrong[id]>=2)delete D.wrong[id]}else D.wrong[id]=0;save();render()}
+const subjectGrid=()=>`<div class="grid">${Object.keys(S).map(n=>{const t=D.sub[n];return `<button class="sj" data-a="open" data-v="${n}"><b>${S[n].i}</b>${n}<div class="sub">${t?"正确率 "+Math.round(t[1]/t[0]*100)+"%":"未开始"}</div></button>`}).join("")}</div>`;
+const V={
+首页(){const p=Math.min(100,today()/D.goal*100),w=Object.keys(D.wrong).length;return `<h1>知屿 · 全科学习 ✨</h1><div class="card"><b>当前学习阶段</b><select id="grade"><option>高三</option><option>高中</option><option>初中</option></select><div class="sub">高三模式优先显示高中专题与高考高频考点原创变式题。</div></div><div class="card"><b>今日目标 ${today()} / ${D.goal} 题</b><div class="bar"><i style="width:${p}%"></i></div><div class="sub">连续学习 ${streak()} 天 · 待消灭错题 ${w} 道</div></div>
+<div class="row"><button class="p" data-a="daily">每日一练（10题）</button><button data-a="gaokao">高三冲刺刷题</button><button data-a="wrong">错题重练</button></div>
+<h2>搜知识点</h2><input id="find" placeholder="例如：勾股、光合、宪法"><div id="found"></div><h2>全部科目</h2>${subjectGrid()}<div class="card"><b>高考真题与命题参考</b><div class="sub">内置为高频考点原创变式题；历年真题请按省份、年份和试卷类型核对，不将变式题冒充真题。</div><p><a href="https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2026/2026_zt08/mtbd/202606/t20260608_1439853.html" target="_blank" rel="noopener">2026年命题特点</a>　<a href="https://gaokao.eol.cn/e_html/gk/gkst/2025st.shtml" target="_blank" rel="noopener">2025年高考真题汇总</a>　<a href="https://gaokao.eol.cn/e_html/gk/gkst/2024st.shtml" target="_blank" rel="noopener">2024年高考真题汇总</a></p></div>`},
+科目(){if(!view)return `<h1>科目</h1>${subjectGrid()}<h2>添加自己的题目</h2><div class="card"><select id="cs">${Object.keys(S).map(n=>`<option>${n}</option>`).join("")}</select><input id="cq" placeholder="题干"><input id="ca" placeholder="正确答案"><input id="cb" placeholder="错误选项1"><input id="cc" placeholder="错误选项2"><input id="cd" placeholder="错误选项3"><button class="p" data-a="add">添加到题库</button><div class="sub">${esc(msg)} 已添加 ${D.custom.length} 题</div></div>`;
+ return `<button data-a="back">‹ 返回</button><h1>${S[view].i} ${view}</h1><div class="row"><button class="p" data-a="practice">开始练习（${qs(view).length}题）</button><button data-a="cards">背记忆卡</button></div><h2>知识点</h2>${S[view].k.map(k=>`<div class="card"><b>${k[0]}</b><div style="white-space:pre-line">${k[1]}</div></div>`).join("")}`},
+记忆卡(){if(!flash)return `<h1>记忆卡</h1><p class="sub">点卡片看答案。记住的卡片会排到后面，没记住的优先出现。</p><div class="grid">${Object.keys(S).map(n=>`<button class="sj" data-a="deck" data-v="${n}"><b>${S[n].i}</b>${n}</button>`).join("")}</div>`;
+ const c=flash.list[flash.i];if(!c)return `<h1>这一组背完了 🎉</h1><button class="p" data-a="closeflash">返回</button>`;
+ return `<button data-a="closeflash">‹ 返回</button><p class="sub">${flash.s} ${flash.i+1}/${flash.list.length}</p><button class="card flash" data-a="flip">${flash.back?c[1]:c[0]}</button><div class="row"><button data-a="mark" data-v="0">没记住</button><button class="p" data-a="mark" data-v="1">记住了</button></div>`},
+计划(){const m=String(left/60|0).padStart(2,"0"),s=String(left%60).padStart(2,"0");return `<h1>学习计划</h1><div class="card"><div class="big" id="clock">${m}:${s}</div><div class="row" style="justify-content:center"><button class="p" data-a="timer">${timer?"暂停":"开始专注"}</button><button data-a="reset">重置 25 分钟</button></div></div>
+<h2>待办清单</h2><div class="row" style="flex-wrap:nowrap"><input id="td" placeholder="如：背 20 个单词" style="margin:0"><button class="p" data-a="todo" style="white-space:nowrap">添加</button></div>
+${D.todo.map((t,i)=>`<div class="card row" style="margin-top:8px;margin-bottom:0"><span style="flex:1" class="${t.d?"done":""}">${esc(t.t)}</span><button data-a="check" data-v="${i}">${t.d?"撤销":"完成"}</button><button data-a="del" data-v="${i}">删除</button></div>`).join("")}`},
+我的(){const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return [d.getMonth()+1+"/"+d.getDate(),D.log[day(d)]||0]}),mx=Math.max(1,...days.map(d=>d[1]));
+ const tot=Object.values(D.sub).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]),mins=Object.values(D.min).reduce((a,b)=>a+b,0);
+ return `<h1>学习报告</h1><div class="card">累计答题 <b>${tot[0]}</b> · 正确率 <b>${tot[0]?Math.round(tot[1]/tot[0]*100):0}%</b> · 专注 <b>${mins}</b> 分钟</div>
+<div class="card"><b>近 7 天答题</b>${days.map(d=>`<div class="sub">${d[0]} · ${d[1]} 题<div class="bar"><i style="width:${d[1]/mx*100}%"></i></div></div>`).join("")}</div>
+<div class="card"><b>每日目标</b><select id="goal">${[10,20,30,50].map(g=>`<option ${g==D.goal?"selected":""} value="${g}">${g} 题</option>`).join("")}</select></div>
+<div class="card"><b>备份与恢复</b><div class="sub">数据只存在本机浏览器。全选复制下面内容即可备份；换设备时粘贴后点恢复。</div><textarea id="bk" rows="3">${esc(JSON.stringify(D))}</textarea><button data-a="restore">从上面内容恢复</button><div class="sub">${esc(msg)}</div></div>`}
+};
+function quizView(){const z=quiz;if(z.i>=z.list.length)return `<h1>练习完成</h1><div class="card big">${z.right}/${z.list.length}</div><button class="p" data-a="quit">返回</button>`;
+ const {s,q}=z.list[z.i];if(!z.order||z.at!==z.i){z.order=shuffle(q[1].map((_,i)=>i));z.at=z.i}
+ return `<button data-a="quit">‹ 退出</button><p class="sub">${z.title} · ${s} · 第 ${z.i+1}/${z.list.length} 题</p><div class="card"><b>${esc(q[0])}</b></div>${z.order.map(n=>`<button class="opt ${z.pick===null?"":n===q[2]?"ok":n===z.pick?"no":""}" data-a="ans" data-v="${n}">${esc(q[1][n])}${z.pick!==null&&n===q[2]?" ✓":n===z.pick?" ✗":""}</button>`).join("")}${z.pick===null?"":`<div class="card">${z.pick===q[2]?"答对了！":"答错了，已收入错题本。"}<div class="sub">${esc(q[3])}</div></div><button class="p" data-a="next">下一题</button>`}`}
+function render(){$("app").innerHTML=quiz?quizView():V[tab]();
+ $("nav").innerHTML=[["首页","🏠"],["科目","📚"],["记忆卡","🃏"],["计划","⏱️"],["我的","📊"]].map(t=>`<button class="${t[0]===tab?"on":""}" data-a="tab" data-v="${t[0]}">${t[1]}<br>${t[0]}</button>`).join("")}
+function deck(n){const cards=S[n].k.concat(qs(n).map(q=>[q[0],q[1][q[2]]+"\n\n"+q[3]])).map(c=>[esc(c[0]),esc(c[1]),n+"|"+c[0]]);
+ flash={s:n,list:cards.sort((a,b)=>(D.box[a[2]]||0)-(D.box[b[2]]||0)),i:0,back:false};tab="记忆卡"}
+function tick(){left=Math.max(0,Math.round((endAt-Date.now())/1000));if(!left){clearInterval(timer);timer=null;D.min[day()]=(D.min[day()]||0)+25;save();left=1500;render();return}
+ const c=$("clock");if(c)c.textContent=String(left/60|0).padStart(2,"0")+":"+String(left%60).padStart(2,"0")}
+const A={
+tab:v=>{tab=v;view=null;quiz=null;flash=null;msg=""},open:v=>{tab="科目";view=v},back:()=>view=null,
+daily:()=>start(all(),"每日一练"),gaokao:()=>{gradeLevel="高三";start(Object.keys(S).flatMap(n=>(HS[n]||[]).map(q=>({s:n,q}))),"高三高频专题练习")},wrong:()=>{const l=all().filter(x=>x.s+"|"+x.q[0] in D.wrong);l.length?start(l,"错题重练（连对2次移出）"):alertBox("还没有错题，先做几道吧")},
+practice:()=>start(qs(view).map(q=>({s:view,q})),"专项练习"),cards:()=>deck(view),deck:v=>deck(v),
+ans:v=>answer(+v),next:()=>{quiz.i++;quiz.pick=null;quiz.at=-1},quit:()=>quiz=null,
+flip:()=>flash.back=!flash.back,closeflash:()=>flash=null,
+mark:v=>{const id=flash.list[flash.i][2];D.box[id]=+v?(D.box[id]||0)+1:0;save();flash.i++;flash.back=false},
+add:()=>{const [s,q,...o]=["cs","cq","ca","cb","cc","cd"].map(i=>$(i).value.trim());if(!q||!o[0]||!o[1]){msg="请至少填题干、正确答案和一个错误选项。";alertBox(msg);return false}D.custom.push({s,q:[q,o.filter(x=>x),0,"自定义题目"]});save();msg="添加成功！"},
+todo:()=>{const t=$("td").value.trim();if(t){D.todo.push({t,d:false});save()}},check:v=>{D.todo[v].d=!D.todo[v].d;save()},del:v=>{D.todo.splice(v,1);save()},
+timer:()=>{if(timer){clearInterval(timer);timer=null}else{endAt=Date.now()+left*1000;timer=setInterval(tick,500)}},reset:()=>{clearInterval(timer);timer=null;left=1500},
+restore:()=>{try{const x=JSON.parse($("bk").value);if(!x||typeof x.log!=="object"||!Array.isArray(x.todo)||!Array.isArray(x.custom))throw 0;D=Object.assign(fresh(),x);D.goal=+D.goal||20;save();msg="已恢复。"}catch(e){msg="内容格式不对，未做修改。"}}
+};
+function alertBox(t){const d=document.createElement("div");d.className="card";d.textContent=t;d.style.cssText="position:fixed;left:16px;right:16px;bottom:80px;text-align:center";document.body.append(d);setTimeout(()=>d.remove(),2000);return false}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,r=A[a](b.dataset.v);if(r===false||a==="daily"||a==="wrong"||a==="practice"||a==="ans")return;render();if(!["ans","flip","check","del","timer"].includes(a))scrollTo(0,0)});
+document.addEventListener("input",e=>{if(e.target.id!=="find")return;const k=e.target.value.trim();$("found").innerHTML=k?Object.keys(S).flatMap(n=>S[n].k.filter(x=>(n+x[0]+x[1]).includes(k)).map(x=>`<div class="card"><div class="sub">${n}</div><b>${x[0]}</b><div style="white-space:pre-line">${x[1]}</div></div>`)).join("")||'<p class="sub">没有找到</p>':""});
+document.addEventListener("change",e=>{if(e.target.id==="goal"){D.goal=+e.target.value;save()} if(e.target.id==="grade"){gradeLevel=e.target.value;render()}});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
 </script>
 </body>
 </html>
